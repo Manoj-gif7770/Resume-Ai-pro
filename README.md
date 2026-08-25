@@ -42,7 +42,7 @@ ResumeAI-Pro/
 ## Installation
 
 ```bash
-git clone https://github.com/hemanthyadav697-svg/ResumeAI-Pro.git
+https://github.com/Manoj-gif7770/Resume-Ai-pro.git
 ```
 
 ```bash
