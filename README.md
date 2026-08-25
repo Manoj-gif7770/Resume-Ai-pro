@@ -70,7 +70,7 @@ python app.py
 ** P.Manoj **
 
 LinkedIn:
-https://www.linkedin.com/in/hemanth-sammanu-251a83425
+https://www.linkedin.com/in/manoj-p-48b23b3b7
 
 GitHub:
 https://github.com/Manoj-gif7770
