@@ -5,7 +5,7 @@ An AI-powered Resume Analysis System that helps students and job seekers improve
 
 # ResumeAI pro link
 
-Like: https://resumeai-pro-tw9m.onrender.com
+Link: https://resumeai-pro-tw9m.onrender.com
 
 ## Features
 
