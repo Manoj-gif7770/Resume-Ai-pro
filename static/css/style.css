@@ -1,0 +1,1298 @@
+/* ==========================================
+            ResumeAI Pro
+========================================== */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#eef2ff;
+}
+
+/* =========================
+        NAVBAR
+========================= */
+
+nav{
+
+    background:#1e3a8a;
+    color:white;
+
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+
+    padding:20px 60px;
+
+}
+
+nav h2{
+
+    font-size:32px;
+
+}
+
+nav ul{
+
+    list-style:none;
+    display:flex;
+
+}
+
+nav ul li{
+
+    margin-left:30px;
+
+}
+
+nav ul li a{
+
+    color:white;
+    text-decoration:none;
+    font-size:18px;
+    font-weight:bold;
+
+}
+
+nav ul li a:hover{
+
+    color:#c7d2fe;
+
+}
+
+/* =========================
+        HERO
+========================= */
+
+.hero{
+
+    text-align:center;
+    padding:90px 30px;
+
+}
+
+.hero h1{
+
+    font-size:60px;
+    color:#1e3a8a;
+
+}
+
+.hero p{
+
+    font-size:24px;
+    margin-top:25px;
+    color:#444;
+    line-height:1.6;
+
+}
+
+.hero button{
+
+    margin-top:40px;
+
+    padding:15px 35px;
+
+    border:none;
+
+    border-radius:10px;
+
+    background:#2563eb;
+
+    color:white;
+
+    font-size:20px;
+
+    cursor:pointer;
+
+}
+
+.hero button:hover{
+
+    background:#1d4ed8;
+
+}
+
+/* =========================
+      FEATURES
+========================= */
+
+.features{
+
+    padding:70px 40px;
+
+    text-align:center;
+
+}
+
+.features h2{
+
+    color:#1e3a8a;
+
+    font-size:42px;
+
+    margin-bottom:40px;
+
+}
+
+.feature-container{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:30px;
+
+}
+
+.card{
+
+    background:white;
+
+    padding:30px;
+
+    border-radius:15px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+
+}
+
+.card:hover{
+
+    transform:translateY(-8px);
+
+    transition:.3s;
+
+}
+
+.card h3{
+
+    color:#1e3a8a;
+
+    margin-bottom:20px;
+
+}
+
+/* =========================
+      ABOUT
+========================= */
+
+.about{
+
+    background:white;
+
+    padding:70px;
+
+    text-align:center;
+
+}
+
+.about h2{
+
+    color:#1e3a8a;
+
+    font-size:42px;
+
+    margin-bottom:40px;
+
+}
+
+.about-text{
+
+    font-size:24px;
+
+    line-height:2;
+
+}
+
+/* =========================
+      LOGIN
+========================= */
+
+.login-container{
+
+    width:420px;
+
+    background:white;
+
+    margin:80px auto;
+
+    padding:35px;
+
+    border-radius:15px;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.15);
+
+}
+
+.login-container h1{
+
+    text-align:center;
+
+    color:#1e3a8a;
+
+}
+
+.login-container p{
+
+    text-align:center;
+
+    margin:15px 0;
+
+}
+
+input{
+
+    width:100%;
+
+    padding:14px;
+
+    margin-top:8px;
+
+    margin-bottom:20px;
+
+    border:1px solid #ccc;
+
+    border-radius:8px;
+
+    font-size:16px;
+
+}
+
+button{
+
+    width:100%;
+
+    padding:15px;
+
+    background:#2563eb;
+
+    color:white;
+
+    border:none;
+
+    border-radius:8px;
+
+    font-size:18px;
+
+    cursor:pointer;
+
+}
+
+button:hover{
+
+    background:#1d4ed8;
+
+}
+
+.login-container a{
+
+    color:#2563eb;
+
+    text-decoration:none;
+
+}
+
+/* =========================
+      DASHBOARD
+========================= */
+
+.dashboard{
+
+    padding:60px;
+
+}
+
+.dashboard h1{
+
+    text-align:center;
+
+    color:#1e3a8a;
+
+    font-size:45px;
+
+}
+
+.dashboard p{
+
+    text-align:center;
+
+    color:#666;
+
+    margin-top:15px;
+
+    font-size:20px;
+
+}
+
+.dashboard-cards{
+
+    margin-top:60px;
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:30px;
+
+}
+
+.dashboard-card{
+
+    background:white;
+
+    padding:35px;
+
+    border-radius:15px;
+
+    box-shadow:0 5px 20px rgba(0,0,0,.15);
+
+    transition:.3s;
+
+}
+
+.dashboard-card:hover{
+
+    transform:translateY(-10px);
+
+}
+
+.dashboard-card h2{
+
+    color:#1e3a8a;
+
+    margin-bottom:20px;
+
+}
+
+.dashboard-card p{
+
+    margin-bottom:25px;
+
+    line-height:1.6;
+
+}
+
+/* =========================
+        FOOTER
+========================= */
+
+footer{
+
+    background:#1e3a8a;
+
+    color:white;
+
+    padding:50px;
+
+}
+
+.footer-container{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    gap:40px;
+
+    flex-wrap:wrap;
+
+}
+
+.footer-links ul{
+
+    list-style:none;
+
+}
+
+.footer-links li{
+
+    margin-bottom:12px;
+
+}
+
+.footer-links a{
+
+    color:white;
+
+    text-decoration:none;
+
+}
+
+.footer-links a:hover{
+
+    text-decoration:underline;
+
+}
+
+footer hr{
+
+    margin:35px 0;
+
+}
+
+.copyright{
+
+    text-align:center;
+
+}
+
+/* =========================
+      RESPONSIVE
+========================= */
+
+@media(max-width:768px){
+
+    nav{
+
+        flex-direction:column;
+
+    }
+
+    nav ul{
+
+        margin-top:20px;
+
+        flex-wrap:wrap;
+
+        justify-content:center;
+
+    }
+
+    .feature-container{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .dashboard-cards{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .login-container{
+
+        width:90%;
+
+    }
+
+}
+/* ---------- AI Skills ---------- */
+
+/* ---------- AI Skills ---------- */
+
+/* ---------- AI Skills ---------- */
+
+.skills-list{
+
+    display:flex;
+    flex-wrap:wrap;
+    gap:15px;
+    justify-content:center;
+
+    margin-top:25px;
+
+}
+
+.skill-item{
+
+    background:#2563eb;
+    color:white;
+
+    padding:12px 22px;
+
+    border-radius:30px;
+
+    font-size:18px;
+    font-weight:bold;
+
+    border:none;
+
+    width:auto;
+
+}
+/* ---------- ATS Score ---------- */
+
+progress{
+
+    width:100%;
+
+    height:28px;
+
+    margin-top:20px;
+
+}
+/* ---------- AI Suggestions ---------- */
+
+.suggestions-list{
+
+    margin-top:20px;
+
+    padding-left:25px;
+
+}
+
+.suggestions-list li{
+
+    background:#fff8e1;
+
+    border-left:5px solid #f59e0b;
+
+    padding:12px;
+
+    margin:12px 0;
+
+    border-radius:10px;
+
+    font-size:18px;
+
+    color:#333;
+
+    list-style:none;
+
+}
+/* ---------- Mock Interview ---------- */
+
+.mock-list{
+
+    margin-top:15px;
+    margin-bottom:25px;
+    padding-left:25px;
+
+}
+
+.mock-list li{
+
+    background:#eef4ff;
+
+    border-left:5px solid #2563eb;
+
+    margin:10px 0;
+
+    padding:12px;
+
+    border-radius:8px;
+
+    list-style:none;
+
+    font-size:17px;
+
+    color:#333;
+
+}
+
+.dashboard-card h3{
+
+    color:#1e3a8a;
+
+    margin-top:25px;
+
+    margin-bottom:10px;
+
+}
+/* ---------- AI Resume Summary ---------- */
+
+.summary-box{
+
+    font-size:20px;
+
+    line-height:1.8;
+
+    color:#333;
+
+    text-align:left;
+
+    padding:20px;
+
+    background:#eef6ff;
+
+    border-left:6px solid #2563eb;
+
+    border-radius:12px;
+
+    margin-top:20px;
+
+}
+/* =========================
+      Dashboard Statistics
+========================= */
+
+/* ===============================
+        Premium Statistics
+================================ */
+
+.stats-container{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:25px;
+
+    margin-bottom:45px;
+
+}
+
+.stat-card{
+
+    background:white;
+
+    border-radius:20px;
+
+    padding:35px;
+
+    text-align:center;
+
+    box-shadow:0 10px 30px rgba(0,0,0,.12);
+
+    transition:.35s;
+
+}
+
+.stat-card:hover{
+
+    transform:translateY(-10px) scale(1.03);
+
+}
+
+.stat-icon{
+
+    font-size:40px;
+
+}
+
+.stat-card h2{
+
+    font-size:55px;
+
+    color:#1e3a8a;
+
+    margin-top:15px;
+
+}
+
+.stat-card h4{
+
+    margin-top:10px;
+
+    color:#444;
+
+}
+
+.stat-card p{
+
+    margin-top:15px;
+
+    font-size:18px;
+
+}
+
+.ats-card{
+
+    border-top:8px solid #10b981;
+
+}
+
+.skills-card{
+
+    border-top:8px solid #3b82f6;
+
+}
+
+.roles-card{
+
+    border-top:8px solid #8b5cf6;
+
+}
+
+.companies-card{
+
+    border-top:8px solid #f97316;
+
+}
+
+.excellent{
+
+    color:#16a34a;
+
+    font-weight:bold;
+
+}
+
+.good{
+
+    color:#ca8a04;
+
+    font-weight:bold;
+
+}
+
+.poor{
+
+    color:#dc2626;
+
+    font-weight:bold;
+
+}
+/* ===========================================
+        ATS Circular Gauge
+=========================================== */
+
+.circle-wrap{
+
+    width:160px;
+
+    height:160px;
+
+    margin:0 auto 25px;
+
+}
+
+.circle{
+
+    width:160px;
+
+    height:160px;
+
+    border-radius:50%;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    background:
+    conic-gradient(
+        #10b981 calc(var(--score) * 1%),
+        #e5e7eb 0
+    );
+
+}
+
+.inside-circle{
+
+    width:125px;
+
+    height:125px;
+
+    border-radius:50%;
+
+    background:white;
+
+    display:flex;
+
+    justify-content:center;
+
+    align-items:center;
+
+    font-size:38px;
+
+    font-weight:bold;
+
+    color:#1e3a8a;
+
+    box-shadow:inset 0 0 10px rgba(0,0,0,.08);
+
+}
+/* ==========================
+      Gauge Animation
+========================== */
+
+.circle{
+
+    animation: growCircle 1.5s ease-in-out;
+
+}
+
+@keyframes growCircle{
+
+    from{
+
+        transform:scale(.6) rotate(-180deg);
+        opacity:0;
+
+    }
+
+    to{
+
+        transform:scale(1) rotate(0deg);
+        opacity:1;
+
+    }
+
+}
+
+.circle:hover{
+
+    transform:scale(1.08);
+
+    transition:.4s;
+
+}
+/* ===========================
+      Company Pills
+=========================== */
+
+.company-item{
+
+    background:linear-gradient(135deg,#ea580c,#c2410c);
+
+    color:white;
+
+    padding:14px 28px;
+
+    border-radius:30px;
+
+    display:inline-block;
+
+    margin:10px;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+.company-item:hover{
+
+    background:linear-gradient(135deg,#ea580c,#c2410c);
+
+    transform:translateY(-4px);
+
+    box-shadow:0 10px 20px rgba(249,115,22,.35);
+
+}
+.company-item:hover,
+.job-item:hover{
+
+    transform:translateY(-5px) scale(1.05);
+
+}
+/* ===========================
+      Job Role Pills
+=========================== */
+
+.job-item{
+
+    background:linear-gradient(135deg,#8b5cf6,#7c3aed);
+
+    color:white;
+
+    padding:14px 28px;
+
+    border-radius:30px;
+
+    display:inline-block;
+
+    margin:10px;
+
+    font-size:20px;
+
+    font-weight:bold;
+
+    transition:.3s;
+
+}
+
+.job-item:hover{
+
+    background:linear-gradient(135deg,#7c3aed,#6d28d9);
+
+    transform:translateY(-4px);
+
+    box-shadow:0 10px 20px rgba(139,92,246,.35);
+
+}
+/* ===================================
+      AI Answer Practice
+=================================== */
+
+.answer-box{
+
+    width:100%;
+
+    padding:20px;
+
+    border:2px solid #2563eb;
+
+    border-radius:15px;
+
+    font-size:18px;
+
+    resize:none;
+
+    outline:none;
+
+    transition:.3s;
+
+    margin-top:20px;
+
+}
+
+.answer-box:focus{
+
+    border-color:#7c3aed;
+
+    box-shadow:0 0 15px rgba(124,58,237,.25);
+
+}
+
+.feedback-btn{
+
+    width:260px;
+
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+
+    color:white;
+
+    padding:15px;
+
+    border:none;
+
+    border-radius:12px;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:.3s;
+
+}
+
+.feedback-btn:hover{
+
+    transform:translateY(-4px);
+
+    box-shadow:0 10px 20px rgba(37,99,235,.35);
+
+}
+
+.feedback-box{
+
+    margin-top:30px;
+
+    background:#eef6ff;
+
+    border-left:6px solid #2563eb;
+
+    padding:25px;
+
+    border-radius:15px;
+
+}
+
+.feedback-box h3{
+
+    color:#1e3a8a;
+
+    margin-bottom:15px;
+
+}
+
+.feedback-box p{
+
+    margin:10px 0;
+
+    font-size:18px;
+
+}
+/* ==========================
+   Resume Analytics
+========================== */
+
+/* ============================
+   Resume Strength Meter
+============================ */
+
+.strength-bar{
+    width:100%;
+    height:24px;
+    background:#e5e7eb;
+    border-radius:50px;
+    overflow:hidden;
+    margin-top:20px;
+}
+
+.strength-fill{
+    height:100%;
+    border-radius:50px;
+    transition:width 1.5s ease;
+    box-shadow:0 0 12px rgba(22,163,74,.5);
+}
+
+.dashboard-card h2{
+    margin-bottom:20px;
+}
+.strength-badge{
+    color: white;
+    padding: 8px 20px;
+    border-radius: 30px;
+    font-weight: bold;
+    font-size: 18px;
+    display: inline-block;
+}
+
+.feedback-card{
+    margin-top:20px;
+    padding:20px;
+    background:#f8fbff;
+    border-radius:12px;
+    border:1px solid #dbeafe;
+}
+
+.skill-tag{
+    display:inline-block;
+    padding:8px 14px;
+    margin:6px;
+    background:#2563eb;
+    color:white;
+    border-radius:20px;
+    font-weight:600;
+}
+
+.missing-tag{
+    display:inline-block;
+    padding:8px 14px;
+    margin:6px;
+    background:#f97316;
+    color:white;
+    border-radius:20px;
+    font-weight:600;
+}
+
+.readiness-bar{
+    width:100%;
+    height:18px;
+    background:#dbeafe;
+    border-radius:20px;
+    overflow:hidden;
+    margin:15px 0;
+}
+
+.readiness-fill{
+    height:100%;
+    background:linear-gradient(90deg,#2563eb,#7c3aed);
+    border-radius:20px;
+    transition:width 0.6s ease;
+}
+/* ===== Analytics Cards ===== */
+
+.stats-container{
+    display:flex;
+    gap:20px;
+    margin-bottom:30px;
+    flex-wrap:wrap;
+}
+
+.stat-card{
+    flex:1;
+    min-width:220px;
+    background:white;
+    border-radius:18px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    transition:0.3s;
+}
+
+.stat-card:hover{
+    transform:translateY(-5px);
+    box-shadow:0 12px 28px rgba(37,99,235,0.18);
+}
+
+.stat-card h4{
+    color:#555;
+    margin-bottom:12px;
+    font-size:18px;
+}
+
+.stat-card h2{
+    color:#2563eb;
+    font-size:32px;
+    margin:0;
+    font-weight:700;
+}
+
+.stat-icon{
+    width:60px;
+    height:60px;
+    margin:0 auto 15px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:28px;
+    background:linear-gradient(135deg,#2563eb,#7c3aed);
+    color:white;
+}
+.dashboard-card ul {
+    list-style: none;
+    padding-left: 0;
+    margin-top: 10px;
+}
+
+.dashboard-card li {
+    background: #f8fbff;
+    border-left: 4px solid #4f46e5;
+    padding: 10px 15px;
+    margin: 8px 0;
+    border-radius: 8px;
+    font-size: 15px;
+    color: #333;
+}
+
+.dashboard-card h3 {
+    color: #1e3a8a;
+    margin-bottom: 10px;
+}
+
+.dashboard-card h4 {
+    color: #2563eb;
+    margin-top: 20px;
+}
+
+/* Learning Roadmap */
+
+.roadmap-week{
+    margin-top:20px;
+    padding:20px;
+    background:#f8fbff;
+    border-radius:12px;
+    border-left:5px solid #4f46e5;
+}
+
+.roadmap-week h3{
+    color:#1d4ed8;
+    margin-bottom:15px;
+}
+
+.roadmap-item{
+    background:white;
+    margin:10px 0;
+    padding:12px 18px;
+    border-radius:10px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.08);
+    font-weight:500;
+    transition:0.3s;
+}
+
+.roadmap-item:hover{
+    transform:translateX(6px);
+    background:#eef4ff;
+}
+
+/* Cover Letter */
+
+.cover-letter{
+    white-space: pre-wrap;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+    color: #333;
+    background: #ffffff;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid #dbeafe;
+}
+
+/* Resume Analytics */
+
+.charts-grid{
+    display:flex;
+    justify-content:center;
+    gap:30px;
+    flex-wrap:wrap;
+    margin-top:20px;
+}
+
+.chart-card{
+    width:320px;
+    background:#fff;
+    border-radius:15px;
+    padding:20px;
+    box-shadow:0 4px 15px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+.chart-card canvas{
+    max-width:220px;
+    margin:auto;
+}
+
+.reset-btn{
+    background:#ef4444;
+    color:white;
+    border:none;
+    border-radius:8px;
+    padding:12px 20px;
+    cursor:pointer;
+    font-size:16px;
+    transition:.3s;
+}
+
+.reset-btn:hover{
+    background:#dc2626;
+}
+
+/* ==========================================
+   Why Choose ResumeAI Pro - Final Alignment
+   ========================================== */
+
+.about {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 60px 50px;
+}
+
+.about h2 {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.about-content {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.about-text {
+    width: 100%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 50px;
+}
+
+.about-text p {
+    margin: 0;
+    padding: 18px 20px;
+    text-align: left;
+    font-size: 20px;
+    box-sizing: border-box;
+}
+
+/* Mobile */
+@media (max-width: 768px) {
+
+    .about {
+        padding: 45px 20px;
+    }
+
+    .about-text {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .about-text p {
+        font-size: 18px;
+    }
+}

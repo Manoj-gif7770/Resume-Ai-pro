@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | ResumeAI Pro</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+    
+
+
+</head>
+
+<body>
+
+<nav>
+
+    <h2>ResumeAI Pro </h2>
+
+    <ul>
+
+        <li><a href="/">Home</a></li>
+
+        <li><a href="/dashboard">Dashboard</a></li>
+
+        <li><a href="/upload_resume">Upload Resume</a></li>
+
+        <li><a href="/logout">Logout</a></li>
+
+    </ul>
+
+</nav>
+
+<section class="dashboard">
+
+    <h1>Welcome, {{ session['email'].split('@')[0] }} 👋</h1>
+
+<p class="dashboard-subtitle">
+    AI Resume Analyzer Dashboard
+</p>
+
+<div class="stats-container">
+
+    <div class="stat-card">
+    <div class="stat-icon">🎯</div>
+    <h4>ATS Score</h4>
+    <h2>{{ ats_score }}%</h2>
+</div>
+
+<div class="stat-card">
+    <div class="stat-icon">💪</div>
+    <h4>Resume Strength</h4>
+    <h2>{{ strength }}</h2>
+</div>
+
+<div class="stat-card">
+    <div class="stat-icon">📈</div>
+    <h4>Job Readiness</h4>
+
+    {% if readiness is not none %}
+        <h2>{{ readiness }}%</h2>
+    {% else %}
+        <h2>Select Role</h2>
+    {% endif %}
+</div>
+
+</div>
+
+<br>
+   
+<!-- AI Resume Summary -->
+
+<div class="dashboard-card">
+
+    <h2>🤖 AI Resume Summary</h2>
+
+    <p class="summary-box">
+
+        {{ resume_summary }}
+
+    </p>
+
+</div>
+
+<!-- Resume Strength Meter -->
+
+<div class="dashboard-card">
+
+    <h2>🏆 AI Resume Strength Meter</h2>
+
+{% if resumes %}
+
+    <div class="strength-bar">
+        <div class="strength-fill"
+             style="width: {{ ats_score }}%; background: {{ colour }};">
+        </div>
+    </div>
+
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-top:20px;">
+
+        <span class="strength-badge"
+              style="background: {{ colour }};">
+            {{ strength }}
+        </span>
+
+        <h3 style="color:#1e3a8a;">
+            {{ ats_score }}%
+        </h3>
+
+    </div>
+
+    <p style="margin-top:15px;">
+        <b style="color: {{ colour }};">{{ strength }}</b>
+    </p>
+
+    {% if ats_score >= 80 %}
+
+        <p style="color:#16a34a; margin-top:15px;">
+        💡 Excellent! Your resume is ATS-friendly. Add measurable achievements to make it even stronger.
+        </p>
+
+    {% elif ats_score >= 60 %}
+
+        <p style="color:#ca8a04; margin-top:15px;">
+        💡 Good resume. Add more relevant skills and projects to improve your ATS score.
+        </p>
+
+    {% else %}
+
+        <p style="color:#dc2626; margin-top:15px;">
+        📄 Please upload your resume to get your resume strength.
+        </p>
+
+    {% endif %}
+
+{% else %}
+
+    <div style="text-align:center; padding:30px;">
+        <p style="font-size:18px; color:#64748b;">
+            📄 Please upload your resume to get your resume strength.
+        </p>
+    </div>
+
+{% endif %}
+
+    
+
+
+</div>
+
+<br>
+
+<!-- Dashboard Statistics -->
+
+<!-- Premium Dashboard Statistics -->
+
+<div class="stats-container">
+
+   <div class="stat-card ats-card">
+
+    {% if ats_score is none %}
+
+        <div class="circle-wrap">
+            <div class="circle upload-circle">
+                <div class="inside-circle">
+                    📄
+                </div>
+            </div>
+        </div>
+
+        <h4>ATS Score</h4>
+
+        <p class="poor">
+            📄 Upload Resume
+        </p>
+
+    {% else %}
+
+        <div class="circle-wrap">
+
+            <div class="circle" style="--score: {{ ats_score }};">
+
+                <div class="inside-circle">
+                    {{ ats_score }}%
+                </div>
+
+            </div>
+
+        </div>
+
+        <h4>ATS Score</h4>
+
+        {% if ats_score >= 80 %}
+            <p class="excellent">🟢 Excellent Resume</p>
+
+        {% elif ats_score >= 60 %}
+            <p class="good">🟡 Good Resume</p>
+
+        {% else %}
+            <p class="poor">🔴 Needs Improvement</p>
+        {% endif %}
+
+    {% endif %}
+
+</div>
+
+</div>
+
+    <div class="stat-card skills-card">
+        <span class="stat-icon">🧠</span>
+        <h2>{{ total_skills }}</h2>
+        <h4>Skills Found</h4>
+        <p>{{ total_skills }} Technologies</p>
+    </div>
+
+    <div class="stat-card roles-card">
+        <span class="stat-icon">🎯</span>
+        <h2>{{ total_roles }}</h2>
+        <h4>Job Roles</h4>
+        <p>Recommended</p>
+    </div>
+
+    <div class="stat-card companies-card">
+        <span class="stat-icon">🏢</span>
+        <h2>{{ total_companies }}</h2>
+        <h4>Companies</h4>
+        <p>Best Match</p>
+    </div>
+
+</div>
+
+<br>
+
+<div class="dashboard-cards">
+        <div class="dashboard-card">
+
+            <h2>📄 Upload Resume</h2>
+
+            <p>
+                Upload your resume in PDF or DOCX format.
+            </p>
+
+            <a href="/upload_resume">
+                <button>Upload Resume</button>
+            </a>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h2>🤖 AI Resume Analysis</h2>
+
+            <p>
+                AI will analyse your uploaded resume.
+            </p>
+
+        </div>
+
+        
+        <div class="dashboard-card">
+
+            <h2>🎤 Mock Interview</h2>
+
+            <p>
+                AI Interview feature coming soon...
+            </p>
+
+        </div>
+
+        <div class="dashboard-card">
+
+            <h2>📈 Profile Progress</h2>
+
+            <p>
+                Improve your resume step by step.
+            </p>
+
+        </div>
+
+    </div>
+
+    <br><br>
+
+    <h2>📂 My Uploaded Resumes</h2>
+
+    {% if resumes %}
+
+    <table border="1" cellpadding="10" cellspacing="0" width="100%">
+
+        <tr>
+
+            <th>Resume Name</th>
+
+            <th>Upload Date</th>
+
+            <th>Download</th>
+
+            <th>Delete</th>
+
+        </tr>
+
+        {% for resume in resumes %}
+
+        <tr>
+
+            <td>{{ resume[1] }}</td>
+
+            <td>{{ resume[2] }}</td>
+
+            <td>
+
+                <a href="/download_resume/{{ resume[1] }}">
+                    <button>📥 Download</button>
+                </a>
+
+            </td>
+
+            <td>
+
+                <a href="/delete_resume/{{ resume[0] }}">
+                    <button>🗑 Delete</button>
+                </a>
+
+            </td>
+
+        </tr>
+
+        {% endfor %}
+
+    </table>
+
+    {% else %}
+
+    <p>No resumes uploaded yet.</p>
+
+    {% endif %}
+
+    <br><br>
+
+    <!-- AI Skill Analysis -->
+
+    <div class="dashboard-card">
+
+        <h2>🧠 AI Skills Found</h2>
+
+        {% if skills %}
+
+           <div class="skills-list">
+
+{% for skill in skills %}
+
+<div class="skill-item">
+    ✅ {{ skill }}
+</div>
+
+{% endfor %}
+
+</div>
+
+        {% else %}
+
+            <p>No skills detected.</p>
+
+        {% endif %}
+
+    </div>
+
+    
+
+    <div class="dashboard-card">
+
+    <h2>📊 ATS Score</h2>
+
+{% if ats_score is none %}
+
+    <h1 style="color:#6b7280;">--/100</h1>
+
+    <progress value="0" max="100"></progress>
+
+    <p style="color:#6b7280;">
+        📄 Please upload your resume to get your ATS score.
+    </p>
+
+{% else %}
+
+    <h1>{{ ats_score }}/100</h1>
+
+    <progress value="{{ ats_score }}" max="100"></progress>
+
+    {% if ats_score >= 80 %}
+
+        <p>🟢 Excellent Resume</p>
+
+    {% elif ats_score >= 60 %}
+
+        <p>🟡 Good Resume</p>
+
+    {% else %}
+
+        <p>🔴 Needs Improvement</p>
+
+    {% endif %}
+
+{% endif %}
+
+</div>
+
+<!-- AI Suggestions -->
+
+<div class="dashboard-card">
+
+    <h2>💡 AI Resume Suggestions</h2>
+
+{% if resumes %}
+
+    {% if suggestions %}
+
+        <ul class="suggestions-list">
+
+            {% for suggestion in suggestions %}
+
+                <li>{{ suggestion }}</li>
+
+            {% endfor %}
+
+        </ul>
+
+    {% else %}
+
+        <p>AI suggestions will appear after your resume is analyzed.</p>
+
+    {% endif %}
+
+{% else %}
+
+    <p style="text-align:center; color:#64748b; font-size:18px; padding:25px;">
+        📄 Please upload your resume to get AI-powered resume suggestions.
+    </p>
+
+{% endif %}
+
+</div>
+
+<!-- Job Role Prediction -->
+
+<div class="dashboard-card">
+
+    <h2>🎯 Recommended Job Roles</h2>
+
+    {% if job_roles %}
+
+        <div class="skills-list">
+
+            {% for role in job_roles %}
+
+                <div class="job-item">
+    💼 {{ role }}
+</div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <p>No suitable job roles found.</p>
+
+    {% endif %}
+
+</div>
+
+<!-- Company Match -->
+
+<div class="dashboard-card">
+
+    <h2>🏢 Best Matching Companies</h2>
+
+    {% if companies %}
+
+        <div class="skills-list">
+
+            {% for company in companies %}
+
+                <div class="company-item">
+    🏢 {{ company }}
+</div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <p>No matching companies found.</p>
+
+    {% endif %}
+
+</div>
+
+<!-- Job Description Match -->
+
+<div class="dashboard-card">
+
+    <h2>🎯 Job Description Match</h2>
+
+    <form action="/dashboard" method="POST">
+
+        <textarea
+            name="job_description"
+            class="answer-box"
+            rows="8"
+            placeholder="Paste the Job Description here..."
+            required>{{ job_description }}</textarea>
+
+        <br><br>
+
+        <button class="feedback-btn">
+            🔍 Analyze Match
+        </button>
+
+    </form>
+
+    {% if match_score is not none %}
+
+    <div class="feedback-box">
+
+        <h3>📊 Match Score : {{ match_score }}%</h3>
+
+        <p><strong>✅ Matching Skills:</strong></p>
+
+        <div class="skills-list">
+            {% for skill in matched_skills %}
+                <div class="skill-item">{{ skill }}</div>
+            {% endfor %}
+        </div>
+
+        <br>
+
+        <p><strong>❌ Missing Skills:</strong></p>
+
+        <div class="skills-list">
+            {% for skill in missing_skills %}
+                <div class="company-item">{{ skill }}</div>
+            {% endfor %}
+        </div>
+
+    </div>
+
+    {% endif %}
+
+    </div>
+
+<br><br>
+
+<!-- Skill Gap Analyzer -->
+
+<div class="dashboard-card">
+
+    <h2>🎯 AI Skill Gap Analyzer</h2>
+
+    <form action="/dashboard" method="POST">
+
+        <select name="target_role" class="answer-box" required>
+
+            <option value="">Select Target Role</option>
+
+            <option value="Python Developer">Python Developer</option>
+
+            <option value="Frontend Developer">Frontend Developer</option>
+
+            <option value="Machine Learning Engineer">Machine Learning Engineer</option>
+
+            <option value="Data Analyst">Data Analyst</option>
+
+        </select>
+
+        <br><br>
+
+        <button class="feedback-btn">
+            📊 Analyze Skill Gap
+        </button>
+
+    </form>
+
+    {% if readiness is not none %}
+
+    <div class="feedback-card">
+
+       <h3>📈 Job Readiness : {{ readiness }}%</h3>
+
+<div class="readiness-bar">
+    <div class="readiness-fill"
+         style="width: {{ readiness }}%;">
+    </div>
+</div>
+
+<br>
+
+
+        <h4>✅ Skills You Already Have</h4>
+
+        {% for skill in current_skills %}
+            <span class="skill-tag">{{ skill }}</span>
+        {% endfor %}
+
+        <br><br>
+
+        <h4>❌ Skills You Need</h4>
+
+        {% for skill in gap_skills %}
+            <span class="missing-tag">{{ skill }}</span>
+        {% endfor %}
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% if learning_roadmap %}
+
+<div class="dashboard-card">
+
+    <h2>🤖 AI Learning Roadmap</h2>
+
+    {% for week, topics in learning_roadmap.items() %}
+
+        <div class="roadmap-week">
+
+            <h3>📅 {{ week }}</h3>
+
+            {% for topic in topics %}
+                <div class="roadmap-item">
+                    ✅ {{ topic }}
+                </div>
+            {% endfor %}
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+{% endif %}
+
+{% if cover_letter %}
+
+<div class="dashboard-card">
+
+    <h2>📝 AI Cover Letter</h2>
+
+    <div class="feedback-card">
+
+        <pre class="cover-letter">
+{{ cover_letter }}
+        </pre>
+
+    </div>
+
+    <br>
+
+    <form action="/download_cover_letter" method="POST">
+
+        <textarea
+            name="cover_letter"
+            style="display:none;">{{ cover_letter }}</textarea>
+
+        <button type="submit">
+            📄 Download Cover Letter
+        </button>
+
+    </form>
+
+</div>
+
+{% endif %}
+
+<div class="dashboard-card">
+
+    <h2>📊 Resume Analytics</h2>
+
+    <div class="charts-grid">
+
+        <div class="chart-card">
+            <h3>ATS Score</h3>
+            <canvas id="atsChart"></canvas>
+        </div>
+
+        <div class="chart-card">
+            <h3>Job Readiness</h3>
+            <canvas id="readinessChart"></canvas>
+        </div>
+
+    </div>
+
+</div>
+
+<br><br>
+
+
+
+<!-- Mock Interview Questions -->
+
+<div class="dashboard-card">
+
+    <h2>🎤 AI Mock Interview Questions</h2>
+
+    {% if mock_questions %}
+
+        {% for skill, questions in mock_questions.items() %}
+
+            <h3>{{ skill }}</h3>
+
+            <ul class="mock-list">
+
+                {% for question in questions %}
+
+                    <li>{{ question }}</li>
+
+                {% endfor %}
+
+            </ul>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No interview questions available.</p>
+
+    {% endif %}
+
+    </div>
+
+<br><br>
+
+<h3>📝 Practice Your Answer</h3>
+
+<form action="/dashboard" method="POST">
+
+    <textarea
+        name="answer"
+        class="answer-box"
+        rows="6"
+        placeholder="Type your answer here..."
+        required>{{ user_answer }}</textarea>
+
+    <br><br>
+
+    <button class="feedback-btn">
+        🤖 Get AI Feedback
+    </button>
+
+</form>
+
+
+{% if feedback %}
+
+<div class="feedback-box">
+
+    <h3>🤖 AI Feedback</h3>
+
+   <p>{{ feedback|safe }}</p>
+
+</div>
+
+{% endif %}
+
+</div>
+
+<div style="text-align:center; margin:40px;">
+
+    <a href="/download_report">
+        <button style="width:300px;">
+            📄 Download AI Report (PDF)
+        </button>
+    </a>
+
+    <form action="/reset_analysis"
+          method="POST"
+          style="display:inline-block; margin-left:15px;">
+
+        <button type="submit"
+                class="reset-btn"
+                style="width:220px;">
+            🔄 Reset Analysis
+        </button>
+
+    </form>
+
+</div>
+
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+
+const atsScore = {{ ats_score }};
+const readiness = {{ readiness if readiness is not none else 0 }};
+
+// ATS Score Chart
+new Chart(document.getElementById("atsChart"), {
+    type: "doughnut",
+    data: {
+        labels: ["ATS Score", "Remaining"],
+        datasets: [{
+            data: [atsScore, 100 - atsScore],
+            backgroundColor: ["#4CAF50", "#E0E0E0"],
+            borderWidth: 0
+        }]
+    },
+    options: {
+        plugins: {
+            legend: {
+                position: "bottom"
+            }
+        }
+    }
+});
+
+// Job Readiness Chart
+new Chart(document.getElementById("readinessChart"), {
+    type: "doughnut",
+    data: {
+        labels: ["Ready", "Remaining"],
+        datasets: [{
+            data: [readiness, 100 - readiness],
+            backgroundColor: ["#2196F3", "#E0E0E0"],
+            borderWidth: 0
+        }]
+    },
+    options: {
+        plugins: {
+            legend: {
+                position: "bottom"
+            }
+        }
+    }
+});
+
+</script>
+
+</body>
+
+</html>
