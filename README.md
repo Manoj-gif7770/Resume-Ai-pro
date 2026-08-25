@@ -67,10 +67,10 @@ python app.py
 
 ## Author
 
-**Hemanth Sammanu**
+** P.Manoj **
 
 LinkedIn:
 https://www.linkedin.com/in/hemanth-sammanu-251a83425
 
 GitHub:
-https://github.com/hemanthyadav697-svg
+https://github.com/Manoj-gif7770
